@@ -28,6 +28,7 @@ export type AppShellProps = {
   user: AppShellUser
   navItems: AppShellNavItem[]
   activeItemId?: string
+  onNavItemClick?: (itemId: string) => void
   copy?: Partial<AppShellCopy>
   fullHeight?: boolean
   children?: React.ReactNode
@@ -62,6 +63,7 @@ export function AppShell({
   user,
   navItems,
   activeItemId,
+  onNavItemClick,
   copy,
   fullHeight = true,
   children,
@@ -158,6 +160,7 @@ export function AppShell({
                   <button
                     key={item.id}
                     type="button"
+                    onClick={() => onNavItemClick?.(item.id)}
                     className={cn(
                       "flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition",
                       isActive
