@@ -8,18 +8,6 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 
-const meta = {
-  title: "Premium/Auth",
-  component: AuthShell,
-  parameters: {
-    layout: "fullscreen",
-  },
-  tags: ["autodocs"],
-} satisfies Meta<typeof AuthShell>
-
-export default meta
-type Story = StoryObj<typeof meta>
-
 const marketing = {
   title: "Give your clients a premium onboarding.",
   copy: "Move from kickoff to delivery with a workspace built for executive-level collaboration.",
@@ -29,6 +17,26 @@ const marketing = {
     "Secure handoffs with audit trails",
   ],
 }
+
+const meta = {
+  title: "Premium/Auth",
+  component: AuthShell,
+  parameters: {
+    layout: "fullscreen",
+  },
+  tags: ["autodocs"],
+  args: {
+    brand: { name: "Nimbus", tagline: "Client operations" },
+    marketing,
+    children: null,
+  },
+  argTypes: {
+    children: { control: false },
+  },
+} satisfies Meta<typeof AuthShell>
+
+export default meta
+type Story = StoryObj<typeof meta>
 
 export const SignIn: Story = {
   render: () => (

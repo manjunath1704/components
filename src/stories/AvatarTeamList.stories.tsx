@@ -2,28 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import { AvatarTeamList } from "@/components/avatar-team-list"
 
-const meta = {
-  title: "Premium/AvatarTeamList",
-  component: AvatarTeamList,
-  parameters: {
-    layout: "fullscreen",
-  },
-  tags: ["autodocs"],
-  args: {
-    title: "Team",
-    subtitle: "Key contacts and collaborators.",
-    inviteLabel: "Invite",
-  },
-  argTypes: {
-    title: { control: "text" },
-    subtitle: { control: "text" },
-    inviteLabel: { control: "text" },
-  },
-} satisfies Meta<typeof AvatarTeamList>
-
-export default meta
-type Story = StoryObj<typeof meta>
-
 const members = [
   {
     id: "1",
@@ -53,6 +31,30 @@ const members = [
   },
 ]
 
+const meta = {
+  title: "Premium/AvatarTeamList",
+  component: AvatarTeamList,
+  parameters: {
+    layout: "fullscreen",
+  },
+  tags: ["autodocs"],
+  args: {
+    title: "Team",
+    subtitle: "Key contacts and collaborators.",
+    inviteLabel: "Invite",
+    members,
+  },
+  argTypes: {
+    title: { control: "text" },
+    subtitle: { control: "text" },
+    inviteLabel: { control: "text" },
+    members: { control: "object" },
+  },
+} satisfies Meta<typeof AvatarTeamList>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
 export const Default: Story = {
   render: (args) => (
     <div className="relative bg-background px-6 py-12 text-foreground md:px-10 lg:px-14">
@@ -62,7 +64,7 @@ export const Default: Story = {
       </div>
 
       <div className="mx-auto max-w-4xl">
-        <AvatarTeamList members={members} {...args} />
+        <AvatarTeamList {...args} />
       </div>
     </div>
   ),
@@ -164,13 +166,13 @@ export const NoPhoneEmail: Story = {
 export const Playground: Story = {
   args: {
     status: "active",
-  },
+  } as Story["args"],
   argTypes: {
     status: {
       control: "radio",
       options: ["active", "away", "none"],
     },
-  },
+  } as Story["argTypes"],
   render: (args) => {
     const { status: statusArg, ...rest } = args as {
       status?: "active" | "away" | "none"

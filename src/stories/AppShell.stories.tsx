@@ -25,27 +25,28 @@ const meta = {
     layout: "fullscreen",
   },
   tags: ["autodocs"],
+  args: {
+    brand: { name: "Nimbus", tagline: "Premium client hub" },
+    user: { name: "Avery Mason", role: "Design Lead", initials: "AM" },
+    activeItemId: "overview",
+    fullHeight: false,
+    navItems: [
+      { id: "overview", label: "Overview", icon: LayoutGrid },
+      { id: "projects", label: "Projects", icon: FolderKanban, badge: "12" },
+      { id: "team", label: "Team", icon: Users },
+      { id: "messages", label: "Messages", icon: MessageSquare, badge: "3" },
+      { id: "analytics", label: "Analytics", icon: BarChart3 },
+      { id: "settings", label: "Settings", icon: Settings },
+    ],
+  },
 } satisfies Meta<typeof AppShell>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  render: () => (
-    <AppShell
-      brand={{ name: "Nimbus", tagline: "Premium client hub" }}
-      user={{ name: "Avery Mason", role: "Design Lead", initials: "AM" }}
-      activeItemId="overview"
-      fullHeight={false}
-      navItems={[
-        { id: "overview", label: "Overview", icon: LayoutGrid },
-        { id: "projects", label: "Projects", icon: FolderKanban, badge: "12" },
-        { id: "team", label: "Team", icon: Users },
-        { id: "messages", label: "Messages", icon: MessageSquare, badge: "3" },
-        { id: "analytics", label: "Analytics", icon: BarChart3 },
-        { id: "settings", label: "Settings", icon: Settings },
-      ]}
-    >
+  render: (args) => (
+    <AppShell {...args}>
       <div className="flex flex-col gap-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>

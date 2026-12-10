@@ -1,4 +1,3 @@
-import * as React from "react"
 import type { LucideIcon } from "lucide-react"
 import { ChevronDown, LogOut, Settings, User } from "lucide-react"
 

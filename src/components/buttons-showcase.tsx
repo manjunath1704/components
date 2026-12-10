@@ -1,4 +1,3 @@
-import * as React from "react"
 import { ArrowRight, Loader2, Plus } from "lucide-react"
 
 import { cn } from "@/lib/utils"

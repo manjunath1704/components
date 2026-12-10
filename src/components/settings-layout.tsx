@@ -1,4 +1,3 @@
-import * as React from "react"
 import { Check, Lock, SlidersHorizontal, Users } from "lucide-react"
 
 import { cn } from "@/lib/utils"

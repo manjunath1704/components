@@ -87,9 +87,8 @@ export function FileUploader({
     clearAll: "Clear all",
     uploadedSummary: (complete, total) =>
       `${complete} of ${total} files uploaded`,
-    statusLabels: {},
     ...labels,
-    statusLabels: { ...labels?.statusLabels },
+    statusLabels: { ...statusLabels, ...labels?.statusLabels },
   }
 
   const mergedMessages: FileUploaderMessages = {

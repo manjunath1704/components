@@ -1,4 +1,3 @@
-import * as React from "react"
 import { Toaster, toast } from "sonner"
 import "sonner/dist/styles.css"
 

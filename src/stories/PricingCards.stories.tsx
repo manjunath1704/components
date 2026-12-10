@@ -2,18 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import { PricingCards } from "@/components/pricing-cards"
 
-const meta = {
-  title: "Premium/PricingCards",
-  component: PricingCards,
-  parameters: {
-    layout: "fullscreen",
-  },
-  tags: ["autodocs"],
-} satisfies Meta<typeof PricingCards>
-
-export default meta
-type Story = StoryObj<typeof meta>
-
 const tiers = [
   {
     id: "launch",
@@ -58,6 +46,24 @@ const tiers = [
     ctaLabel: "Contact sales",
   },
 ]
+
+const meta = {
+  title: "Premium/PricingCards",
+  component: PricingCards,
+  parameters: {
+    layout: "fullscreen",
+  },
+  tags: ["autodocs"],
+  args: {
+    tiers,
+  },
+  argTypes: {
+    tiers: { control: "object" },
+  },
+} satisfies Meta<typeof PricingCards>
+
+export default meta
+type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   render: () => (

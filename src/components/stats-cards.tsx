@@ -1,4 +1,3 @@
-import * as React from "react"
 import type { LucideIcon } from "lucide-react"
 import { ArrowDownRight, ArrowUpRight } from "lucide-react"
 
@@ -55,7 +54,6 @@ export function StatsCards({
           const Icon = item.icon
           const change = item.change
           const isUp = change?.direction === "up"
-          const isDown = change?.direction === "down"
           const TrendIcon = isUp ? ArrowUpRight : ArrowDownRight
 
           return (

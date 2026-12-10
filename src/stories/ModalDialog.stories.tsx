@@ -12,6 +12,10 @@ const meta = {
     layout: "centered",
   },
   tags: ["autodocs"],
+  args: {
+    title: "Share access",
+    description: "Invite a collaborator and set their role.",
+  },
 } satisfies Meta<typeof ModalDialog>
 
 export default meta

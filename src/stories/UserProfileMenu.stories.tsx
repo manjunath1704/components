@@ -9,20 +9,21 @@ const meta = {
     layout: "centered",
   },
   tags: ["autodocs"],
+  args: {
+    name: "Avery Mason",
+    email: "avery@nimbus.studio",
+    role: "Design Lead",
+    avatarFallback: "AM",
+  },
 } satisfies Meta<typeof UserProfileMenu>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  render: () => (
+  render: (args) => (
     <div className="relative flex min-h-[280px] items-center justify-center bg-background p-10 text-foreground">
-      <UserProfileMenu
-        name="Avery Mason"
-        email="avery@nimbus.studio"
-        role="Design Lead"
-        avatarFallback="AM"
-      />
+      <UserProfileMenu {...args} />
     </div>
   ),
 }

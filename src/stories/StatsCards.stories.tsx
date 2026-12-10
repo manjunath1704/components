@@ -4,6 +4,42 @@ import { Activity, CreditCard, Sparkles } from "lucide-react"
 import { StatsCards } from "@/components/stats-cards"
 import { Button } from "@/components/ui/button"
 
+const items = [
+  {
+    id: "retention",
+    label: "Retention",
+    value: "94.6%",
+    icon: Sparkles,
+    change: {
+      value: "+2.4%",
+      direction: "up" as const,
+      label: "since last month",
+    },
+  },
+  {
+    id: "pipeline",
+    label: "Pipeline velocity",
+    value: "3.1 days",
+    icon: Activity,
+    change: {
+      value: "-0.6 days",
+      direction: "up" as const,
+      label: "faster delivery",
+    },
+  },
+  {
+    id: "revenue",
+    label: "Annualized revenue",
+    value: "$2.8M",
+    icon: CreditCard,
+    change: {
+      value: "+11%",
+      direction: "up" as const,
+      label: "quarter over quarter",
+    },
+  },
+]
+
 const meta = {
   title: "Premium/StatsCards",
   component: StatsCards,
@@ -11,13 +47,21 @@ const meta = {
     layout: "fullscreen",
   },
   tags: ["autodocs"],
+  args: {
+    title: "Quarterly momentum",
+    subtitle: "Balanced across acquisition, activation, and retention.",
+    items,
+  },
+  argTypes: {
+    items: { control: "object" },
+  },
 } satisfies Meta<typeof StatsCards>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  render: () => (
+  render: (args) => (
     <div className="relative bg-background px-6 py-12 text-foreground md:px-10 lg:px-14">
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -right-32 -top-20 h-[24rem] w-[24rem] rounded-full bg-primary/25 blur-[120px]" />
@@ -40,45 +84,7 @@ export const Default: Story = {
           <Button variant="outline">Export report</Button>
         </div>
 
-        <StatsCards
-          title="Quarterly momentum"
-          subtitle="Balanced across acquisition, activation, and retention."
-          items={[
-            {
-              id: "retention",
-              label: "Retention",
-              value: "94.6%",
-              icon: Sparkles,
-              change: {
-                value: "+2.4%",
-                direction: "up",
-                label: "since last month",
-              },
-            },
-            {
-              id: "pipeline",
-              label: "Pipeline velocity",
-              value: "3.1 days",
-              icon: Activity,
-              change: {
-                value: "-0.6 days",
-                direction: "up",
-                label: "faster delivery",
-              },
-            },
-            {
-              id: "revenue",
-              label: "Annualized revenue",
-              value: "$2.8M",
-              icon: CreditCard,
-              change: {
-                value: "+11%",
-                direction: "up",
-                label: "quarter over quarter",
-              },
-            },
-          ]}
-        />
+        <StatsCards {...args} />
       </div>
     </div>
   ),

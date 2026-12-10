@@ -12,6 +12,11 @@ const meta = {
     layout: "fullscreen",
   },
   tags: ["autodocs"],
+  args: {
+    title: "Client pipeline",
+    description:
+      "Track progress across onboarding, in-flight work, and delivery timelines.",
+  },
 } satisfies Meta<typeof PageHeader>
 
 export default meta

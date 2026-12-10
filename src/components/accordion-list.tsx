@@ -1,5 +1,3 @@
-import * as React from "react"
-
 import { cn } from "@/lib/utils"
 import {
   Accordion,
@@ -27,27 +25,43 @@ export function AccordionList({
   defaultValue,
   className,
 }: AccordionListProps) {
+  const content = items.map((item) => (
+    <AccordionItem
+      key={item.id}
+      value={item.id}
+      className="rounded-2xl border border-border/60 bg-card/60 px-4 py-1.5"
+    >
+      <AccordionTrigger className="gap-3 py-3 hover:no-underline">
+        <span className="text-sm font-semibold">{item.title}</span>
+      </AccordionTrigger>
+      <AccordionContent className="pb-3 text-sm text-muted-foreground">
+        {item.content}
+      </AccordionContent>
+    </AccordionItem>
+  ))
+
+  const accordionClassName = cn("space-y-3", className)
+
+  if (type === "multiple") {
+    return (
+      <Accordion
+        type="multiple"
+        defaultValue={defaultValue ? [defaultValue] : undefined}
+        className={accordionClassName}
+      >
+        {content}
+      </Accordion>
+    )
+  }
+
   return (
     <Accordion
-      type={type}
-      collapsible={type === "single"}
+      type="single"
+      collapsible
       defaultValue={defaultValue}
-      className={cn("space-y-3", className)}
+      className={accordionClassName}
     >
-      {items.map((item) => (
-        <AccordionItem
-          key={item.id}
-          value={item.id}
-          className="rounded-2xl border border-border/60 bg-card/60 px-4 py-1.5"
-        >
-          <AccordionTrigger className="gap-3 py-3 hover:no-underline">
-            <span className="text-sm font-semibold">{item.title}</span>
-          </AccordionTrigger>
-          <AccordionContent className="pb-3 text-sm text-muted-foreground">
-            {item.content}
-          </AccordionContent>
-        </AccordionItem>
-      ))}
+      {content}
     </Accordion>
   )
 }
