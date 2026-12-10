@@ -1,6 +1,12 @@
 {
-  "framework": "vite",
-  "buildCommand": "npm run build && npm run build-storybook && cp -R storybook-static dist/storybook",
-  "outputDirectory": "dist",
-  "installCommand": "npm install"
+  "framework": null,
+  "buildCommand": "npm run build && npm run build-storybook && rm -rf storybook-static/app && cp -R dist storybook-static/app",
+  "outputDirectory": "storybook-static",
+  "installCommand": "npm install",
+  "rewrites": [
+    { "source": "/story/:path*", "destination": "/index.html" },
+    { "source": "/settings/:path*", "destination": "/index.html" },
+    { "source": "/onboarding", "destination": "/index.html" },
+    { "source": "/onboarding/:path*", "destination": "/index.html" }
+  ]
 }
